@@ -1,0 +1,61 @@
+#include <stdio.h>
+
+
+int main(void)
+{
+
+  double first_number = 0;
+  printf("Please enter the first number ");
+  if (scanf("%lf", &first_number) != 1)
+  {
+    printf("Could not read a number, exiting. \n");
+    return 1;
+  }
+  printf("\n");
+
+  double second_number = 0;
+  printf("Please enter the second number: ");
+  if (scanf("%lf", &second_number) != 1)
+  {
+    printf("Could not read a number, exiting. \n");
+    return 1;
+  }
+  
+  printf("\n");
+
+  char operand = '?';
+  printf("What arithmetic operation: \n");
+  if (scanf(" %c", &operand) != 1)
+  {
+    printf("Could not read a valid operand, exiting. \n");
+    return 1;
+  }
+  printf("\n");
+
+  double result = 0;
+  switch (operand) {
+    case '+': result = first_number + second_number;
+    break;
+    case '-': result = first_number - second_number; 
+    break;
+    case '*': result = first_number * second_number;
+    break;
+    case '/':
+    if (second_number == 0)
+    {
+     printf("Unfortunately V1 doesn't support division with 0 yet, exiting. \n");
+     return 1;
+    }
+    result = first_number / second_number;
+    break;
+    default:
+    {
+      printf("Operation not supported, exiting. \n");
+      return 1;
+    }
+  }
+  printf("%g %c %g = %g \n",first_number, operand, second_number, result); 
+  
+  return 0;
+}
+
