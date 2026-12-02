@@ -1,0 +1,60 @@
+#include <stdio.h>
+
+
+int main(void)
+{
+   printf("this is calculator v1 unfortunately it only takes integers so be patient. \n");
+
+
+  int first_number = 0;
+  printf("Please enter the first number ");
+  if (scanf("%d", &first_number) != 1)
+  {
+    printf("Could not read a whole number, exiting. \n");
+    return 1;
+  }
+  printf("\n");
+
+  int second_number = 0;
+  printf("Please enter the second number: ");
+  if (scanf("%d", &second_number) != 1)
+  {
+    printf("Could not read a whole number, exiting. \n");
+    return 1;
+  }
+  if (second_number == 0)
+  {
+    printf("Unfortunately V1 doesn't support division with 0 yet, exiting. \n");
+    return 1;
+  }
+  printf("\n");
+
+  char operand = '?';
+  printf("What arithmetic operation: \n");
+  if (scanf(" %c", &operand) != 1)
+  {
+    printf("Could not read a valid operand, exiting. \n");
+    return 1;
+  }
+  printf("\n");
+
+  int result = 0;
+  switch (operand) {
+    case '+': result = first_number + second_number;
+    break;
+    case '-': result = first_number - second_number; 
+    break;
+    case '*': result = first_number * second_number;
+    break;
+    case '/': result = first_number / second_number;
+    break;
+    default:
+    {
+      printf("Operation not supported, exiting. \n");
+      return 1;
+    }
+  }
+  printf("%d %c %d = %d \n",first_number, operand, second_number, result); 
+  
+  return 0;
+}
