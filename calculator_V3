@@ -1,0 +1,87 @@
+#include <stdio.h>
+
+
+int main(void)
+{
+  printf("\n");
+  printf("Thank you for using my simple calculator. (type q to exit)\n");
+  printf("\n");
+  while (1) 
+  {
+
+  char operand = '?';
+  printf("What arithmetic operation: \n");
+  printf("\n");
+  if (scanf(" %c", &operand) != 1) 
+  {
+    printf("Could not read a valid operand, exiting. \n");
+    return 1;
+  } 
+  else if (operand == 'q' ) 
+  {
+    printf("\n");
+    printf("Thank you for using my calculator!");
+    printf("\n");
+    printf("\n");
+    return 0;
+
+  }
+  else if  (operand != '+' && operand !='-' && operand !='/' && operand != '*') 
+  {
+    printf("\n");
+    printf("Sorry but this is not a valid operand");
+    printf("\n");
+    printf("\n");
+    continue;
+  }
+
+
+  
+  
+  double first_number = 0;
+  printf("\n");
+  printf("Please enter the first number: ");
+  if (scanf("%lf", &first_number) != 1)
+  {
+    printf("Could not read a number, exiting. \n");
+    return 1;
+  }
+  printf("\n");
+
+  double second_number = 0;
+  printf("\n");
+  printf("Please enter the second number: ");
+  if (scanf("%lf", &second_number) != 1)
+  {
+    printf("Could not read a number, exiting. \n");
+    return 1;
+  }
+
+  double result = 0;
+  switch (operand) {
+    case '+': result = first_number + second_number;
+    break;
+    case '-': result = first_number - second_number; 
+    break;
+    case '*': result = first_number * second_number;
+    break;
+    case '/':
+    if (second_number == 0)
+    {
+     printf("Unfortunately my calculator doesn't support division with 0 yet, exiting. \n");
+     continue;
+    }
+    result = first_number / second_number;
+    break;
+
+  }
+   printf("\n");
+
+
+  printf("%g %c %g = %g \n",first_number, operand, second_number, result); 
+  printf("\n");
+  }
+
+  return 0;
+}
+
